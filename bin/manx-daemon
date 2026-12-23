@@ -18,7 +18,7 @@ OUTPATH=/var/tmp/blacklist.conf
 DNSPATH=/etc/dnsmasq.d/blacklist.conf
 DNSPATHOLD=/etc/dnsmasq.d/blacklist.conf.old
 
-/bin/python $BINPATH -v -o $OUTPATH -w $WTEPATH $BLKPATH
+/bin/python3 $BINPATH -v -o $OUTPATH -w $WTEPATH $BLKPATH
 [ $? -ne 0 ] && exit $STATUS_MANX_FAIL
 
 dnsmasq -C $OUTPATH --test

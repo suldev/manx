@@ -4,7 +4,7 @@ Description="Run manx every three days"
 [Timer]
 OnActiveSec=5min
 OnUnitActiveSec=72h
-Unit=manx.Service
+Unit=manx.service
 
 [Install]
 WantedBy=multi-user.target
