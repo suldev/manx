@@ -30,6 +30,8 @@ Similar to the blocklist file, a whitelist text file may be provided that contai
 
 `$ manx -w whitelist.txt blocklist.txt`
 
+List one domain per line; `#` starts a comment. An entry matches that domain and all of its subdomains (`patch.com` matches `ads.patch.com`, but not `notpatch.com`), ignoring case. Whitelisting a subdomain does not unblock it if its parent domain is also blocklisted and the output syntax blocks subdomains (such as dnsmasq). Commented-out entries are not included in the header's entry count.
+
 ### Output
 Specify an output configuration file. This file is typically lead by some information about this application and a timestamp. By default, blacklist.conf is produced in the script directory.
 

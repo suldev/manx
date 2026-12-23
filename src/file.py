@@ -1,6 +1,7 @@
 from urllib.parse import urlparse
 from datetime import datetime
 import log
+import utils
 
 def read_blocklist(file):
     urls = []
@@ -18,15 +19,16 @@ def read_blocklist(file):
 def read_whitelist(file):
     urls = []
     for line in file.readlines():
-        if line.startswith('#'):
-            continue
-        urls.append(line)
+        url = utils.normalize_domain(line.split('#')[0])
+        if url:
+            urls.append(url)
     return urls
 
 def write(lines, file, head, time_format):
     if head:
         file.write("# Manx v0.2\n")
         file.write(f"# Published: {datetime.now().strftime(time_format)}\n")
-        file.write(f"# Unique Entries: {len(lines)}\n")
+        entries = sum(1 for line in lines if not line.startswith('#'))
+        file.write(f"# Unique Entries: {entries}\n")
     for line in lines:
         file.write(f"{line}\n")

@@ -1,5 +1,9 @@
 import re
 
+def normalize_domain(domain):
+    # Domains are case-insensitive and a trailing root dot is optional
+    return domain.strip().rstrip('.').lower()
+
 def is_valid_hostname(hostname):
     if hostname[-1] == ".":
         # strip exactly one dot from the right, if present
