@@ -19,6 +19,7 @@ systemctl disable manx.timer 2>&1 >/dev/null
 rm -f $SYSTEMD/system/manx.timer
 rm -f $SYSTEMD/system/manx.service
 rm -rf $MANXLIB
+rm -rf /var/cache/manx
 rm -f $MANXBIN/manx
 rm -f $MANXBIN/manx-daemon
 

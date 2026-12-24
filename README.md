@@ -18,12 +18,17 @@ To install the binary on your computer, run
 ## Usage
 There are several ways to configure this application to produce the requested output.
 
-`$ manx [-h|--help] [-o|--output FILE] [-T FORMAT] [-v] [-x] [-s|--syntax KEY] [-w|-W FILE] FILE`
+`$ manx [-h|--help] [-o|--output FILE] [--cache DIR] [-T FORMAT] [-v] [-x] [-s|--syntax KEY] [-w|-W FILE] FILE`
 
 ### Simple
 All uses require a list of blocklist urls outlined in an external text file. Urls must be line-delimited.
 
 `$ manx blocklist.txt`
+
+Invalid domains and local names such as `localhost` are never added to the output.
+
+### Failed Downloads
+The last good copy of each list is kept in `~/.cache/manx`, or the directory given with `--cache` (`manx-daemon` uses `/var/cache/manx`, Docker uses `cache/` in the mounted directory). The cached copy is used if a download fails, times out after 30 seconds without a response, or returns an empty response or a web page. A list with no cached copy is skipped with a warning. If none of the lists can be loaded, manx exits with an error and leaves the output file unchanged.
 
 ### Whitelist
 Similar to the blocklist file, a whitelist text file may be provided that contains urls to omit from the final blacklist. Use -w to comment out matching urls, or -W to remove them from the list completely.
@@ -57,4 +62,4 @@ Manx can write the output file in any format that it can interpret. By default, 
 
 ## Manx-Daemon
 The installer includes manx-daemon, which can be hooked into a systemd unit. This script uses the following command
-`$ manx -v -o /etc/dnsmasq.d/blacklist.txt -w /etc/manx/whitelist.txt /etc/manx/blocklist.txt`
+`$ manx -v --cache /var/cache/manx -o /etc/dnsmasq.d/blacklist.txt -w /etc/manx/whitelist.txt /etc/manx/blocklist.txt`

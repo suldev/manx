@@ -14,7 +14,8 @@ def strip(lines):
     for line in lines:
         # Inline comments need leading whitespace, so adblock '##' rules are left intact
         line = re.split(r'\s#', line.strip())[0].rstrip()
-        if line.startswith('#') or line.startswith('!') or len(line) == 0:
+        # '[' starts an adblock header such as [Adblock Plus 2.0]
+        if line.startswith(('#', '!', '[')) or len(line) == 0:
             continue
         elif line.startswith(dnsmasq_2_86_prefix):
             bad_urls.append(line[len(dnsmasq_2_86_prefix):-len(dnsmasq_postfix)])
@@ -32,8 +33,16 @@ def strip(lines):
                     break
             else:
                 log.warn("blacklist line " + line + " was invalid")
-    domains = (utils.normalize_domain(url) for url in bad_urls)
-    return [domain for domain in domains if domain]
+    domains = []
+    for url in bad_urls:
+        domain = utils.normalize_domain(url)
+        if utils.is_local_name(domain):
+            log.debug("Skipping local name " + domain)
+        elif domain and utils.is_valid_hostname(domain):
+            domains.append(domain)
+        else:
+            log.warn("blacklist entry " + url + " is not a valid domain")
+    return domains
 
 def add_syntax(blacklist, whitelist, omit, method):
     lines = []

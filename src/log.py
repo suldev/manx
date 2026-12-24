@@ -1,3 +1,5 @@
+import sys
+
 verbose = False
 
 def section(message):
@@ -14,7 +16,7 @@ def error(message):
 
 def fatal(message):
     print (f"FF {message}")
-    quit()
+    sys.exit(1)
 
 def debugstop(message):
     print (f"DS {message}")
