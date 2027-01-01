@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import sys
 import tempfile
@@ -28,6 +30,22 @@ class ParsingTest(unittest.TestCase):
 
 
 class DownloadTest(unittest.TestCase):
+    def test_stdout_output_keeps_logs_on_stderr(self):
+        with tempfile.TemporaryDirectory() as folder:
+            blocklist = os.path.join(folder, 'blocklist.txt')
+            with open(blocklist, 'w'):
+                pass
+            stdout = io.StringIO()
+            stderr = io.StringIO()
+            argv = ['manx', '--output', '-', blocklist]
+            with mock.patch('sys.argv', argv), \
+                    contextlib.redirect_stdout(stdout), \
+                    contextlib.redirect_stderr(stderr):
+                main.main()
+            self.assertIn('# Manx v0.2', stdout.getvalue())
+            self.assertIn(':: Initializing', stderr.getvalue())
+            self.assertNotIn(':: Initializing', stdout.getvalue())
+
     def test_failed_downloads_use_last_good_copy(self):
         failures = [requests.ConnectionError(), requests.Timeout(), response('no', 503),
                     response(''), response('\n<!DOCTYPE html>')]
