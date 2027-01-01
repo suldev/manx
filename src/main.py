@@ -28,6 +28,7 @@ def main():
     # Parse those args
     args = parser.parse_args()
     log.verbose = args.verbose
+    log.stream = sys.stderr if args.output == '-' else sys.stdout
     if(args.syntax not in syntax):
         log.fatal('Invalid syntax.')
     if(args.T != defaultTimeFormat and args.nohead is True):
